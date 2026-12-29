@@ -77,27 +77,105 @@
 </section>
 
 <section class="start" id="start">
-  <div>
-    <h2>Get started</h2>
-    <p>The installer checks the signature and the checksum of what it downloads. It works on Linux, macOS and Windows.</p>
-    <p>To build programs you also need a C toolchain:</p>
-    <ul>
-      <li><b>Linux</b> <span>clang 17 or newer</span></li>
-      <li><b>macOS</b> <code>xcode-select --install</code></li>
-      <li><b>Windows</b> <span>Git Bash, and <code>winget install MartinStorsjo.LLVM-MinGW.UCRT</code></span></li>
-    </ul>
-    <p><a href="/docs/guide/getting-started.html">The full guide</a> · <a href="/docs/guide/tour.html">A tour of the language</a> · <a href="https://github.com/eider-lang/eider-lang/blob/main/AGENTS.md">For coding agents</a></p>
+  <h2>Get started</h2>
+  <p>We recommend mise: it installs Eider on Linux, macOS and Windows, and keeps it up to date. Or use the installer for your system, which checks the signature and the checksum of everything it downloads.</p>
+  <div class="systems" role="tablist" aria-label="Ways to install">
+      <button role="tab" id="tab-mise" aria-controls="get-mise" aria-selected="true">mise</button>
+      <button role="tab" id="tab-linux" aria-controls="get-linux" aria-selected="false" tabindex="-1">Linux</button>
+      <button role="tab" id="tab-macos" aria-controls="get-macos" aria-selected="false" tabindex="-1">macOS</button>
+      <button role="tab" id="tab-windows" aria-controls="get-windows" aria-selected="false" tabindex="-1">Windows</button>
   </div>
-  <div class="shell">
-    <button class="copy" type="button" data-copy="install">Copy</button>
-    <pre id="install" tabindex="0"><code>curl -fsSLO https://github.com/eider-lang/eider-lang/releases/latest/download/install.sh
+  <div class="gets">
+    <div role="tabpanel" id="get-mise" aria-labelledby="tab-mise">
+      <div class="needs">
+        <h3>mise requirements</h3>
+        <ul>
+          <li><b>mise</b> <span><a href="https://mise.jdx.dev/getting-started.html">installed and active in your shell</a></span></li>
+          <li><b>Linux</b> <span>clang 17 or newer, git and curl</span></li>
+          <li><b>macOS</b> <span>Apple's command line tools: <code>xcode-select --install</code></span></li>
+          <li><b>Windows</b> <span>LLVM-MinGW and Git: <code>winget install MartinStorsjo.LLVM-MinGW.UCRT Git.Git</code></span></li>
+        </ul>
+        <p>You may need to use <code>--minimum-release-age 0s</code> because mise has a 24-hour delay on the latest versions.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-mise" aria-label="Copy the mise install commands">Copy</button>
+        <pre id="install-mise" tabindex="0"><code>mise use -g github:eider-lang/eider-lang</code></pre>
+        <h4>Update later</h4>
+        <pre tabindex="0"><code>mise upgrade github:eider-lang/eider-lang</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>eider new hello
+cd hello
+eider run</code></pre>
+      </div>
+    </div>
+    <div role="tabpanel" id="get-linux" aria-labelledby="tab-linux">
+      <div class="needs">
+        <h3>Linux requirements</h3>
+        <ul>
+          <li><b>System</b> <span>x86-64 or arm64, any distribution</span></li>
+          <li><b>Compiler</b> <span>clang 17 or newer</span></li>
+          <li><b>Tools</b> <span>git, curl and OpenSSL 3</span></li>
+        </ul>
+        <p>Something missing? The installer offers to get it with your package manager. <code>--deps</code> does it without asking.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-linux" aria-label="Copy the Linux install commands">Copy</button>
+        <pre id="install-linux" tabindex="0"><code>curl -fsSLO https://github.com/eider-lang/eider-lang/releases/latest/download/install.sh
 sh install.sh --toolchain
-export PATH="$HOME/.eider/bin:$PATH"
-
-eider new hello &amp;&amp; cd hello
-eider run
-eider test</code></pre>
+export PATH="$HOME/.eider/bin:$PATH"</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>eider new hello
+cd hello
+eider run</code></pre>
+      </div>
+    </div>
+    <div role="tabpanel" id="get-macos" aria-labelledby="tab-macos">
+      <div class="needs">
+        <h3>macOS requirements</h3>
+        <ul>
+          <li><b>System</b> <span>macOS 11 or newer, Apple silicon</span></li>
+          <li><b>Compiler</b> <span>Apple's command line tools, which include git</span></li>
+        </ul>
+        <p>Not there yet? Run <code>xcode-select --install</code>, or let the installer start it for you.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-macos" aria-label="Copy the macOS install commands">Copy</button>
+        <pre id="install-macos" tabindex="0"><code>curl -fsSLO https://github.com/eider-lang/eider-lang/releases/latest/download/install.sh
+sh install.sh --toolchain
+export PATH="$HOME/.eider/bin:$PATH"</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>eider new hello
+cd hello
+eider run</code></pre>
+      </div>
+    </div>
+    <div role="tabpanel" id="get-windows" aria-labelledby="tab-windows">
+      <div class="needs">
+        <h3>Windows requirements</h3>
+        <ul>
+          <li><b>System</b> <span>Windows 10 or newer, x86-64</span></li>
+          <li><b>Compiler</b> <span>LLVM-MinGW</span></li>
+          <li><b>Tools</b> <span>Git</span></li>
+        </ul>
+        <p>Something missing? The installer offers to get it with winget. <code>-Deps</code> does it without asking, and <code>-ModifyPath</code> keeps <code>eider</code> on your PATH.</p>
+      </div>
+      <div class="shell">
+        <h4>Install, in PowerShell</h4>
+        <button class="copy" type="button" data-copy="install-windows" aria-label="Copy the Windows install commands">Copy</button>
+        <pre id="install-windows" tabindex="0"><code>irm https://github.com/eider-lang/eider-lang/releases/latest/download/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File install.ps1 -Toolchain
+$env:Path = "$env:USERPROFILE\.eider\bin;$env:Path"</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>eider new hello
+cd hello
+eider run</code></pre>
+      </div>
+    </div>
   </div>
+  <p class="more"><a href="/docs/guide/getting-started.html">The full guide</a> <a href="/docs/guide/tour.html">A tour of the language</a> <a href="https://github.com/eider-lang/eider-lang/blob/main/AGENTS.md">For coding agents</a></p>
 </section>
 
 <section class="libs">
