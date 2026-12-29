@@ -1,0 +1,52 @@
+name: Site
+# Builds the site with the latest release of Eider and publishes it (GitHub Pages).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Eider's latest release, its sources and the playground
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view -R eider-lang/eider-lang --json tagName --jq .tagName)
+          git clone -q --depth 1 --branch "$tag" https://github.com/eider-lang/eider-lang.git "$RUNNER_TEMP/eider-lang"
+          git clone -q --depth 1 https://github.com/eider-lang/eider-playground.git "$RUNNER_TEMP/eider-playground"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/install.sh" "https://github.com/eider-lang/eider-lang/releases/download/$tag/install.sh"
+          sh "$RUNNER_TEMP/install.sh" --toolchain
+          echo "$HOME/.eider/bin" >> "$GITHUB_PATH"
+          dirname "$(find "$HOME/.eider/toolchains" -name eider-doc -path '*/bin/*' | head -1)" >> "$GITHUB_PATH"
+      - run: python3 -I scripts/build.py "$RUNNER_TEMP/eider-lang" "$RUNNER_TEMP/eider-playground"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

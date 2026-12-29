@@ -1,0 +1,9 @@
+fn main() uses io, threads {
+    let total = Mutex.new(0)
+    let mut tasks: List[Task[()]] = List.new()
+    for n in 1..101 {
+        tasks.push(spawn(|| -> () { total.update(|t| t + n) }))
+    }
+    for t in tasks { t.join() }
+    print("the total is {total.get()}")
+}

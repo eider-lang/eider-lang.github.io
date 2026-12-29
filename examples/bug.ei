@@ -1,0 +1,7 @@
+fn main() uses io {
+    let mut names: List[String] = List.new()
+    names.push(String.from("ada"))
+    let first = names[0]
+    names.push(String.from("grace"))
+    print(first)
+}

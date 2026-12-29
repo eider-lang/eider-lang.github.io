@@ -1,0 +1,13 @@
+/* Added to eider-doc's style.css: the docs in the site's colors. */
+@font-face { font-family: Outfit; src: url(/fonts/outfit-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root { --bg: #fdfcf9; --fg: #0e1620; --muted: #56616e; --line: #e2ded3; --side: #f5f2ea; --link: #0b7468; --code-bg: #f3efe5; --accent: #0b7468; --kw: #0b7468; --ty: #9a5b00; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --bg: #0e1620; --fg: #f3f1ea; --muted: #a9b5c1; --line: #263442; --side: #121d29; --link: #5eead4; --code-bg: #15212e; --accent: #5eead4; --kw: #5eead4; --ty: #ffc861; } }
+:root[data-theme='dark'] { --bg: #0e1620; --fg: #f3f1ea; --muted: #a9b5c1; --line: #263442; --side: #121d29; --link: #5eead4; --code-bg: #15212e; --accent: #5eead4; --kw: #5eead4; --ty: #ffc861; }
+body { font-family: Figtree, system-ui, sans-serif; }
+h1, h2, h3, header.top .brand { font-family: Outfit, system-ui, sans-serif; font-weight: 600; letter-spacing: -.01em; }
+header.top .brand { display: flex; align-items: center; gap: 8px; font-size: 1.25em; }
+header.top .brand::before { content: ""; width: 34px; height: 34px; background: url(/icon.svg) center / contain no-repeat; }
+@font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+code, pre, kbd, .sig, dl.index dt { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; font-size: .85em; }
+pre code { font-size: 1em; }

@@ -1,0 +1,10 @@
+import std.fs
+
+fn greeting(name: str) -> String {
+    let key = fs.read_text("secrets.txt".bytes())
+    "Hello, {name}!"
+}
+
+fn main() uses io, fs {
+    print(greeting("Ada"))
+}

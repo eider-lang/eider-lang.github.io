@@ -1,0 +1,13 @@
+fn average(xs: List[i32]) -> i32 {
+    let mut sum = 0
+    for x in xs { sum += x }
+    sum / (xs.len() as i32)
+}
+
+test "average of a few numbers" {
+    assert average(List[2, 4, 6]) == 4
+}
+
+test "the average of nothing is 0" {
+    assert average(List[]) == 0
+}

@@ -1,0 +1,8 @@
+error[E0308]: can't call `push` on `names` while `first` refers into it
+  --> bug.ei:5:11
+  |
+5 |     names.push(String.from("grace"))
+  |           ^
+  help: `first` is used after this change, which may free, move or replace what it refers to; use it before the change, or bind a copy with `.copy()`
+  fix: at 4:25 delete 0 insert ".copy()"
+error: 1 error

@@ -1,0 +1,5 @@
+test average of a few numbers ... ok
+test the average of nothing is 0 ... FAILED
+    division by zero (average.ei:4)
+
+2 tests, 1 failed
