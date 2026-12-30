@@ -16,3 +16,6 @@ main .gets, main .systems { --soft: var(--muted); --bill: #ffb020; --sea: #22b8a
 main .gets [role=tabpanel] { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 28px; }
 main .systems { margin: 20px 0 16px; } main .needs h3 { margin-top: 4px; } main .needs li { margin: 0; }
 main .shell pre { background: none; border: 0; border-radius: 0; color: inherit; } main .shell pre code { color: inherit; background: none; }
+/* nothing wider than a phone: long code in a text breaks, a wide table scrolls by itself */
+main p code, main li code { overflow-wrap: break-word; }
+@media (max-width: 700px) { main table { display: block; overflow-x: auto; } }
