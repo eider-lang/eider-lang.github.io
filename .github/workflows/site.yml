@@ -26,6 +26,8 @@ jobs:
         run: |
           tag=$(gh release view -R eider-lang/eider-lang --json tagName --jq .tagName)
           git clone -q --depth 1 --branch "$tag" https://github.com/eider-lang/eider-lang.git "$RUNNER_TEMP/eider-lang"
+          # corrections to the docs of this release, when there are any: the branch docs-<version> of eider-lang
+          (cd "$RUNNER_TEMP/eider-lang" && if git fetch -q --depth 1 origin "refs/heads/docs-${tag#v}" 2>/dev/null; then git checkout -q FETCH_HEAD -- docs; echo "docs of docs-${tag#v}"; fi)
           git clone -q --depth 1 https://github.com/eider-lang/eider-playground.git "$RUNNER_TEMP/eider-playground"
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/install.sh" "https://github.com/eider-lang/eider-lang/releases/download/$tag/install.sh"
           sh "$RUNNER_TEMP/install.sh" --toolchain

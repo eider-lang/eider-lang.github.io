@@ -11,3 +11,8 @@ header.top .brand::before { content: ""; width: 34px; height: 34px; background: 
 @font-face { font-family: "JetBrains Mono"; src: url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 code, pre, kbd, .sig, dl.index dt { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-variant-ligatures: none; font-size: .85em; }
 pre code { font-size: 1em; }
+/* the install tabs (install.css) between the docs' own styles, which are for text */
+main .gets, main .systems { --soft: var(--muted); --bill: #ffb020; --sea: #22b8a6; }
+main .gets [role=tabpanel] { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 28px; }
+main .systems { margin: 20px 0 16px; } main .needs h3 { margin-top: 4px; } main .needs li { margin: 0; }
+main .shell pre { background: none; border: 0; border-radius: 0; color: inherit; } main .shell pre code { color: inherit; background: none; }

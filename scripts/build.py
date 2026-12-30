@@ -40,15 +40,26 @@ def duck():
     if 'class="cap"' not in t: sys.exit('site/mark.svg has no cap in #0E1620')
     return t.strip()
 
+def install_tabs(home, docs):
+    """Getting started has the home page's ways to install, in place of the plain ones that its Markdown has"""
+    tabs = re.search(r'<!-- install -->\n(.*?)\s*<!-- /install -->', home, re.S).group(1)
+    tabs = re.sub(r'\s*<h4>Run a first program</h4>\s*<pre.*?</pre>', '', tabs, flags=re.S)  # (the page's next section)
+    p = f'{docs}/guide/getting-started.html'
+    t, n = re.subn(r'(<h2 id="install">Install</h2>\n).*?(?=<p><a href="../tooling/eider.html">The Eider command</a>)', lambda m: m.group(1) + tabs + '\n', open(p).read(), count=1, flags=re.S)
+    if n != 1: sys.exit(f'{p}: no section "Install" that ends with a paragraph about the Eider command')
+    t = t.replace('</head>', '<link rel="stylesheet" href="/install.css">\n</head>', 1).replace('</body>', '<script src="/home.js" defer></script>\n</body>', 1)
+    open(p, 'w').write(t)
+
 def main():
     lang, play = map(os.path.abspath, sys.argv[1:3])
     shutil.rmtree(out, ignore_errors=True)
     shutil.copytree(f'{root}/site', out, ignore=shutil.ignore_patterns('docs.css'))
     page = open(f'{out}/index.html').read()
-    page = re.sub(r'<!-- example (\w+) (\w+) -->', example, page).replace('<!-- duck -->', duck())
+    page = re.sub(r'<!-- example (\w+) (\w+) -->', example, page).replace('<!-- duck -->', duck()).replace('<!-- version -->', open(f'{lang}/VERSION').read().strip())
     open(f'{out}/index.html', 'w').write(page)
     subprocess.run(['eider-doc', 'build', '--out', f'{out}/docs', '--title', 'Eider', '--repo-url', 'https://github.com/eider-lang/eider-lang/blob/main'], cwd=lang, check=True)
     with open(f'{out}/docs/style.css', 'a') as f: f.write(open(f'{root}/site/docs.css').read())
+    install_tabs(page, f'{out}/docs')
     n = 0
     for d, _, fs in os.walk(f'{out}/docs'):
         for f in fs:
