@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bao: run TypeScript, and say what it may reach</title>
+<meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux.">
+<meta property="og:title" content="bao: run TypeScript, and say what it may reach">
+<meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/install.css">
+<link rel="stylesheet" href="/apps.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Eider, home"><picture><source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg"><img src="/logo.svg" alt="" width="122" height="40"></picture></a>
+  <nav aria-label="Main">
+    <a href="/docs/guide/getting-started.html">Docs</a>
+    <a href="/play/">Playground</a>
+    <a href="/registry/">Packages</a>
+    <a href="/apps/" aria-current="true">Apps</a>
+    <a href="https://github.com/eider-lang/eider-lang">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero app">
+  <div class="words">
+    <h1>Run TypeScript. Say what it may reach.</h1>
+    <p>bao is a JavaScript and TypeScript runtime written in Eider. It also installs npm packages, runs tests, bundles and serves, and
+      all of it is one file.</p>
+    <p class="actions"><a class="button" href="#install">Install bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">See the source</a></p>
+    <p class="alpha"><strong>bao is alpha, and for Linux only.</strong> It runs small programs and services. Don't use it for real work yet.</p>
+  </div>
+  <svg class="bun" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="steam" fill="none" stroke-linecap="round" stroke-width="9"><path d="M140 96c-16-20 16-34 0-58"/><path d="M200 78c-18-22 18-38 0-66"/><path d="M260 96c-16-20 16-34 0-58"/></g>
+      <ellipse cx="200" cy="286" rx="176" ry="42" fill="#c97f0a"/>
+      <ellipse cx="200" cy="282" rx="158" ry="32" fill="#7a4a05"/>
+      <path d="M74 252C62 178 128 122 200 116C272 122 338 178 326 252C322 300 78 300 74 252Z" fill="#fffaf0" stroke="#d5c3a2" stroke-width="5"/>
+      <path d="M326 252C322 300 78 300 74 252C73 246 73 240 73 234C104 272 296 272 327 234C327 240 327 246 326 252Z" fill="#e9dcc3"/>
+      <g fill="none" stroke="#d5c3a2" stroke-width="6" stroke-linecap="round"><path d="M194 134C160 146 128 168 116 206"/><path d="M197 138C178 158 162 184 160 216"/><path d="M202 139C206 164 214 190 212 220"/><path d="M206 137C230 154 254 178 260 210"/><path d="M208 132C244 142 278 162 294 196"/></g>
+      <path d="M182 126C184 108 216 108 218 126C214 140 186 140 182 126Z" fill="#fffaf0" stroke="#d5c3a2" stroke-width="5"/>
+      <path d="M24 286C24 309 103 328 200 328S376 309 376 286V340C376 363 297 382 200 382S24 363 24 340Z" fill="#ffb020"/>
+      <path d="M24 310C24 333 103 352 200 352S376 333 376 310" fill="none" stroke="#c97f0a" stroke-width="6"/>
+      <g stroke="#c97f0a" stroke-width="5" stroke-linecap="round"><path d="M92 322v46M146 329v46M200 331v46M254 329v46M308 322v46"/></g>
+    </svg>
+</section>
+
+<section class="deep" id="permissions">
+  <h2>A package can't read your keys</h2>
+  <p class="lead">Write down what a project needs. Everything else is refused, for your code and for every package it loads.</p>
+  <div class="pair">
+    <div class="panels"><pre tabindex="0"><code><span class="cmd">package.json</span>{
+  <span class="st">"bao"</span>: {
+    <span class="st">"permissions"</span>: {
+      <span class="st">"fs-read"</span>: [<span class="st">"."</span>],
+      <span class="st">"net"</span>: [<span class="st">"api.example.com:443"</span>]
+    }
+  }
+}</code></pre>
+<pre class="out" tabindex="0"><code><span class="cmd">$ bao main.ts</span><span class="bad">error:</span> Access to this API has been restricted.
+  code: 'ERR_ACCESS_DENIED'
+  permission: 'FileSystemRead'
+  resource: '/home/ada/.ssh/id_ed25519'</code></pre></div>
+    <dl>
+      <div><dt>The Linux kernel holds the line too</dt><dd>Where the kernel has Landlock, it enforces the rules for files, programs and TCP ports. A bug in the engine is then no way around them.</dd></div>
+      <div><dt>Down to one host</dt><dd>Allow <code>api.example.com:443</code> and nothing else. bao itself tells hosts apart; the kernel only sees the port.</dd></div>
+      <div><dt>Or no start at all</dt><dd>With <code>"kernel": "require"</code> the program doesn't start on a system that can't enforce the rules.</dd></div>
+    </dl>
+  </div>
+  <p class="note">Allowing a program to start others turns the kernel's part off. <a href="https://github.com/eider-lang/eider-bao/blob/main/docs/reference.md">What is covered, and what isn't</a></p>
+</section>
+
+<section class="why">
+  <h2>One command for the whole job</h2>
+  <div class="trio">
+    <div><h3>Serve</h3><p>Routes, middleware, compression, WebSockets, TLS and HTTP/2, without a package.</p>
+      <div class="panels"><pre tabindex="0"><code><span class="cmd">api.ts</span><span class="ty">Bao</span>.serve({
+  port: <span class="nu">3000</span>,
+  routes: {
+    <span class="st">'/hello/:name'</span>: (request) =&gt; {
+      <span class="kw">const</span> { name } = request.params
+      <span class="kw">return</span> <span class="kw">new</span> <span class="ty">Response</span>(<span class="st">`Hello, ${name}!`</span>)
+    },
+  },
+})</code></pre></div></div>
+    <div><h3>Test</h3><p><code>test</code> and <code>expect</code> work as in Jest, with snapshots, mocks and coverage.</p>
+      <div class="panels"><pre tabindex="0"><code><span class="cmd">cart.test.ts</span><span class="kw">import</span> { total } <span class="kw">from</span> <span class="st">'./cart'</span>
+
+test(<span class="st">'adds the prices'</span>, () =&gt; {
+  expect(total([<span class="nu">5</span>, <span class="nu">7</span>])).toBe(<span class="nu">12</span>)
+})</code></pre>
+<pre class="out" tabindex="0"><code><span class="cmd">$ bao test</span>cart.test.ts:
+<span class="good">✓</span> adds the prices</code></pre></div></div>
+    <div><h3>Ship</h3><p>Bundle for the browser, or make one executable that needs nothing else installed.</p>
+      <div class="panels"><pre tabindex="0"><code>bao add hono
+bao build --compile api.ts
+./api</code></pre></div>
+      <p>Express, Fastify, Koa, Socket.IO and axios give the same results as on Node.</p></div>
+  </div>
+</section>
+
+<section class="compare">
+  <h2>Next to Node, Bun and Deno</h2>
+  <p>They are mature and bao is not. This is where it differs today.</p>
+  <div class="wide" tabindex="0" role="region" aria-label="Comparison">
+  <table>
+    <thead><tr><td></td><th scope="col">bao</th><th scope="col">Node</th><th scope="col">Bun</th><th scope="col">Deno</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Permissions</th><td>Off by default</td><td>Off by default</td><td>None that we found</td><td>On by default</td></tr>
+    <tr><th scope="row">Enforced by</th><td>bao, and the Linux kernel</td><td>Node</td><td>–</td><td>Deno</td></tr>
+    <tr><th scope="row">TypeScript</th><td>Yes, with JSX</td><td>Without enums or JSX</td><td>Yes, with JSX</td><td>Yes, with JSX</td></tr>
+    <tr><th scope="row">Built in</th><td>Packages, tests, bundler</td><td>Tests; npm comes with it</td><td>Packages, tests, bundler</td><td>Packages, tests, bundler (experimental)</td></tr>
+    <tr><th scope="row">Systems</th><td>Linux with glibc</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
+    <tr><th scope="row">Ready for production</th><td>No, alpha</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">From each project's documentation, December 2026.</p>
+</section>
+
+<section class="start" id="install">
+  <h2>Install bao</h2>
+  <p>For Linux on x86-64 or ARM, with glibc 2.34 or newer: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9, and later ones.</p>
+  <div class="systems" role="tablist" aria-label="Ways to install">
+      <button role="tab" id="tab-mise" aria-controls="get-mise" aria-selected="true">mise</button>
+      <button role="tab" id="tab-script" aria-controls="get-script" aria-selected="false" tabindex="-1">Script</button>
+  </div>
+  <div class="gets">
+    <div role="tabpanel" id="get-mise" aria-labelledby="tab-mise">
+      <div class="needs">
+        <h3>With mise</h3>
+        <p><a href="https://mise.jdx.dev/getting-started.html">mise</a> installs bao and keeps it up to date.</p>
+        <p>You may need to use <code>--minimum-release-age 0s</code> because mise has a 24-hour delay on the latest versions.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-mise" aria-label="Copy the mise install command">Copy</button>
+        <pre id="install-mise" tabindex="0"><code>mise use -g github:eider-lang/eider-bao</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>echo 'console.log("Hello")' &gt; hello.ts
+bao hello.ts</code></pre>
+      </div>
+    </div>
+    <div role="tabpanel" id="get-script" aria-labelledby="tab-script">
+      <div class="needs">
+        <h3>With the install script</h3>
+        <p>It checks the checksum of what it downloads and puts <code>bao</code> into <code>~/.bao/bin</code>. Run it again for a newer version.</p>
+        <p>Or download <a href="https://github.com/eider-lang/eider-bao/releases/latest">an archive</a> and put its one file where you like.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-script" aria-label="Copy the script's install command">Copy</button>
+        <pre id="install-script" tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/eider-lang/eider-bao/main/install.sh | sh</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>echo 'console.log("Hello")' &gt; hello.ts
+bao hello.ts</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="limits">
+  <h2>What it can't do yet</h2>
+  <ul>
+    <li><b>macOS, Windows and Alpine.</b> It needs Linux with glibc.</li>
+    <li><b>Check types.</b> They are removed, not checked. Use <code>tsc</code> for that.</li>
+    <li><b>Load native addons.</b> Packages with <code>.node</code> files don't work.</li>
+    <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
+    <li><b>All of Node.</b> Most <code>node:</code> modules work, with gaps that are written down.</li>
+  </ul>
+  <p class="more"><a href="https://github.com/eider-lang/eider-bao/blob/main/docs/reference.md">What works, in detail</a> <a href="https://github.com/eider-lang/eider-bao/tree/main/tests/samples">Sample programs</a> <a href="https://github.com/eider-lang/eider-bao/issues">Open issues</a></p>
+</section>
+</main>
+
+<footer>
+  <img src="/mark-dark.svg" alt="" width="44" height="44">
+  <p>An eider is a sea duck. Its down is light, and keeps what is under it safe.</p>
+  <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="https://github.com/eider-lang/eider-lang/releases/latest">Latest release</a><a href="https://github.com/eider-lang/eider-lang/issues">Issues</a><a href="https://github.com/eider-lang/eider-lang/blob/main/SECURITY.md">Security</a></nav>
+</footer>
+<script src="/home.js" defer></script>
+</body>
+</html>

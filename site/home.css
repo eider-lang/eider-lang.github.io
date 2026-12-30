@@ -74,6 +74,11 @@ dd { margin: 0; color: var(--soft); max-width: 34em; }
 
 .start { padding-block: 40px 104px; }
 .more { margin: 32px 0 0; } .more a { display: inline-block; margin-right: 1.4em; font-weight: 500; }
+.top nav a[aria-current] { border-color: var(--bill); }
+.built { padding-block: 0 96px; }
+.built ul { list-style: none; padding: 0; margin: 28px 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px 56px; }
+.built li { border-top: 3px solid var(--bill); padding-top: 16px; } .built li a { font: 600 1.6rem/1.2 Outfit, system-ui, sans-serif; } .built li p { margin: 6px 0 0; color: var(--soft); max-width: 32em; }
+
 .libs { padding-block: 0 120px; }
 .libs table { border-collapse: collapse; width: 100%; margin: 28px 0 24px; }
 .libs th, .libs td { text-align: left; border-top: 1px solid var(--line); padding: 14px 16px 14px 0; vertical-align: baseline; }

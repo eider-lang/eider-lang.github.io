@@ -72,7 +72,8 @@ def main():
     shutil.copytree(play, f'{out}/.play', ignore=shutil.ignore_patterns('.git', 'node_modules'))
     subprocess.run(['node', 'scripts/bundle.mjs', lang], cwd=f'{out}/.play', check=True)
     shutil.move(f'{out}/.play/site', f'{out}/play'); shutil.rmtree(f'{out}/.play')
-    for h in set(re.findall(r'(?:href|src|srcset)="(/[^"#]*)', open(f'{out}/index.html').read())) - {'/registry/'}:  # (eider-lang/registry's own site)
-        if not os.path.exists(out + h): sys.exit(f'the home page links to {h}, which is not there')
+    for p in ('', 'apps/', 'bao/'):
+        for h in set(re.findall(r'(?:href|src|srcset)="(/[^"#]*)', open(f'{out}/{p}index.html').read())) - {'/registry/'}:  # (eider-lang/registry's own site)
+            if not os.path.exists(out + h): sys.exit(f'/{p} links to {h}, which is not there')
     print(f'_site: the home page, {n} pages of docs, the playground')
 main()

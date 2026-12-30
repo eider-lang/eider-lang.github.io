@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built with Eider: bao and Alloy</title>
+<meta name="description" content="Programs written in Eider: bao runs TypeScript and JavaScript, and Alloy makes desktop apps with a web page as the interface.">
+<meta property="og:title" content="Built with Eider: bao and Alloy">
+<meta property="og:description" content="Programs written in Eider: bao runs TypeScript and JavaScript, and Alloy makes desktop apps with a web page as the interface.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/install.css">
+<link rel="stylesheet" href="/apps.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Eider, home"><picture><source media="(prefers-color-scheme: dark)" srcset="/logo-dark.svg"><img src="/logo.svg" alt="" width="122" height="40"></picture></a>
+  <nav aria-label="Main">
+    <a href="/docs/guide/getting-started.html">Docs</a>
+    <a href="/play/">Playground</a>
+    <a href="/registry/">Packages</a>
+    <a href="/apps/" aria-current="page">Apps</a>
+    <a href="https://github.com/eider-lang/eider-lang">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="intro">
+  <h1>Built with Eider</h1>
+  <p>Two larger projects written in Eider. Both are at an early stage, like the language.</p>
+</section>
+
+<section class="deep entry">
+  <div>
+    <h2>bao</h2>
+    <p class="lead">Run TypeScript and JavaScript, and say what a program may reach.</p>
+    <p>One file that runs code, installs npm packages, tests, bundles and serves. Its compiler, bundler, installer and HTTP server are
+      written in Eider, around the JavaScriptCore engine.</p>
+    <p class="status"><b>Status</b> Alpha. Linux on x86-64 and ARM.</p>
+    <p class="actions"><a class="button" href="/bao/">More about bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">GitHub</a></p>
+  </div>
+  <div class="panels"><pre tabindex="0"><code><span class="cmd">server.ts</span><span class="kw">type</span> <span class="ty">User</span> = { name: <span class="ty">string</span> }
+
+<span class="kw">const</span> users: <span class="ty">User</span>[] = [{ name: <span class="st">'Ada'</span> }]
+
+<span class="ty">Bao</span>.serve({
+  port: <span class="nu">3000</span>,
+  routes: {
+    <span class="st">'/users'</span>: () =&gt; <span class="ty">Response</span>.json(users),
+    <span class="st">'/hello/:name'</span>: (request) =&gt;
+      <span class="kw">new</span> <span class="ty">Response</span>(<span class="st">`Hello, ${request.params.name}!`</span>),
+  },
+})</code></pre>
+<pre class="out" tabindex="0"><code><span class="cmd">$ bao server.ts &amp;</span><span class="cmd">$ curl localhost:3000/hello/Ada</span>Hello, Ada!</code></pre></div>
+</section>
+
+<section class="entry light">
+  <div>
+    <h2>Alloy</h2>
+    <p class="lead">Make desktop apps with a web page as the interface and a native Eider core.</p>
+    <p>The page runs in the system's own webview, so no browser is shipped: the example app is about 560 KB on Linux. It can call only the
+      functions you give it, and their types reach your TypeScript.</p>
+    <p class="status"><b>Status</b> Early prototype. Linux has the most; first versions run on macOS and Windows.</p>
+    <p class="actions"><a class="button" href="https://github.com/eider-lang/eider-alloy#get-started">Get started with Alloy</a><a class="button quiet" href="https://github.com/eider-lang/eider-alloy/blob/main/docs/compare.md">Coming from Tauri or Electron</a></p>
+  </div>
+  <div class="panels"><pre tabindex="0"><code><span class="cmd">main.ei</span><span class="kw">import</span> alloy
+
+<span class="kw">const</span> <span class="ty">WEB</span>: <span class="ty">List</span>[<span class="ty">u8</span>] = <span class="kw">comptime</span> embed_dir(<span class="st">"web"</span>)
+
+<span class="kw">export</span> <span class="kw">fn</span> app_main() <span class="kw">uses</span> threads {
+    <span class="kw">let</span> <span class="kw">mut</span> app = alloy.app(<span class="st">"Hello"</span>, <span class="ty">WEB</span>)
+    app.command(<span class="st">"greet"</span>, |name: <span class="ty">String</span>| -&gt; <span class="ty">Result</span>[<span class="ty">String</span>, <span class="ty">String</span>] {
+        <span class="ty">Ok</span>(<span class="st">"Hello, {name}."</span>)
+    })
+    app.run()
+}</code></pre>
+<pre class="out" tabindex="0"><code><span class="cmd">In the page</span><span class="kw">await</span> alloy.invoke(<span class="st">'greet'</span>, <span class="st">'Ada'</span>) <span class="co">// "Hello, Ada."</span></code></pre></div>
+</section>
+</main>
+
+<footer>
+  <img src="/mark-dark.svg" alt="" width="44" height="44">
+  <p>An eider is a sea duck. Its down is light, and keeps what is under it safe.</p>
+  <nav aria-label="Footer"><a href="/docs/">Docs</a><a href="https://github.com/eider-lang/eider-lang/releases/latest">Latest release</a><a href="https://github.com/eider-lang/eider-lang/issues">Issues</a><a href="https://github.com/eider-lang/eider-lang/blob/main/SECURITY.md">Security</a></nav>
+</footer>
+<script src="/home.js" defer></script>
+</body>
+</html>
