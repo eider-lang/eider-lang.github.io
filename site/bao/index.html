@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bao: run TypeScript, and say what it may reach</title>
-<meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux.">
+<meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux and macOS.">
 <meta property="og:title" content="bao: run TypeScript, and say what it may reach">
-<meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux.">
+<meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux and macOS.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
@@ -37,7 +37,7 @@
     <p>bao is a JavaScript and TypeScript runtime written in Eider. It also installs npm packages, runs tests, bundles and serves, and
       all of it is one file.</p>
     <p class="actions"><a class="button" href="#install">Install bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">See the source</a></p>
-    <p class="alpha"><strong>bao is alpha, and for Linux only.</strong> It runs small programs and services. Don't use it for real work yet.</p>
+    <p class="alpha"><strong>bao is alpha, for Linux and macOS.</strong> It runs small programs and services. Don't use it for real work yet.</p>
   </div>
   <svg class="bun" viewBox="0 0 400 400" aria-hidden="true">
       <g class="steam" fill="none" stroke-linecap="round" stroke-width="9"><path d="M140 96c-16-20 16-34 0-58"/><path d="M200 78c-18-22 18-38 0-66"/><path d="M260 96c-16-20 16-34 0-58"/></g>
@@ -70,7 +70,7 @@
   permission: 'FileSystemRead'
   resource: '/home/ada/.ssh/id_ed25519'</code></pre></div>
     <dl>
-      <div><dt>The Linux kernel holds the line too</dt><dd>Where the kernel has Landlock, it enforces the rules for files, programs and TCP ports. A bug in the engine is then no way around them.</dd></div>
+      <div><dt>The Linux kernel holds the line too</dt><dd>Where the kernel has Landlock, it enforces the rules for files, programs and TCP ports. A bug in the engine is then no way around them. On macOS, bao alone enforces them.</dd></div>
       <div><dt>Down to one host</dt><dd>Allow <code>api.example.com:443</code> and nothing else. bao itself tells hosts apart; the kernel only sees the port.</dd></div>
       <div><dt>Or no start at all</dt><dd>With <code>"kernel": "require"</code> the program doesn't start on a system that can't enforce the rules.</dd></div>
     </dl>
@@ -115,10 +115,10 @@ bao build --compile api.ts
     <thead><tr><td></td><th scope="col">bao</th><th scope="col">Node</th><th scope="col">Bun</th><th scope="col">Deno</th></tr></thead>
     <tbody>
     <tr><th scope="row">Permissions</th><td>Off by default</td><td>Off by default</td><td>None that we found</td><td>On by default</td></tr>
-    <tr><th scope="row">Enforced by</th><td>bao, and the Linux kernel</td><td>Node</td><td>–</td><td>Deno</td></tr>
+    <tr><th scope="row">Enforced by</th><td>bao; on Linux the kernel too</td><td>Node</td><td>–</td><td>Deno</td></tr>
     <tr><th scope="row">TypeScript</th><td>Yes, with JSX</td><td>Without enums or JSX</td><td>Yes, with JSX</td><td>Yes, with JSX</td></tr>
     <tr><th scope="row">Built in</th><td>Packages, tests, bundler</td><td>Tests; npm comes with it</td><td>Packages, tests, bundler</td><td>Packages, tests, bundler (experimental)</td></tr>
-    <tr><th scope="row">Systems</th><td>Linux with glibc</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
+    <tr><th scope="row">Systems</th><td>Linux with glibc, macOS</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
     <tr><th scope="row">Ready for production</th><td>No, alpha</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
     </tbody>
   </table>
@@ -128,7 +128,7 @@ bao build --compile api.ts
 
 <section class="start" id="install">
   <h2>Install bao</h2>
-  <p>For Linux on x86-64 or ARM, with glibc 2.34 or newer: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9, and later ones.</p>
+  <p>For Macs with Apple silicon and macOS 15 or newer, and for Linux on x86-64 or ARM with glibc 2.34 or newer: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9, and later ones.</p>
   <div class="systems" role="tablist" aria-label="Ways to install">
       <button role="tab" id="tab-mise" aria-controls="get-mise" aria-selected="true">mise</button>
       <button role="tab" id="tab-script" aria-controls="get-script" aria-selected="false" tabindex="-1">Script</button>
@@ -170,7 +170,7 @@ bao hello.ts</code></pre>
 <section class="limits">
   <h2>What it can't do yet</h2>
   <ul>
-    <li><b>macOS, Windows and Alpine.</b> It needs Linux with glibc.</li>
+    <li><b>Windows, Intel Macs and Alpine.</b> There is no bao for them.</li>
     <li><b>Check types.</b> They are removed, not checked. Use <code>tsc</code> for that.</li>
     <li><b>Load native addons.</b> Packages with <code>.node</code> files don't work.</li>
     <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
