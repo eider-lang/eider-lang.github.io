@@ -67,11 +67,37 @@
   </div>
 </section>
 
+<section class="safe" id="memory-safety">
+  <h2>Memory safe, without a garbage collector</h2>
+  <p>Reading freed memory, writing past the end of a list, two threads changing one value: these mistakes cause many crashes and security
+    holes. Ordinary Eider code can't make them. You don't free memory yourself, and there are no lifetimes to write.</p>
+  <div class="when">
+    <div>
+      <h3>Doesn't compile</h3>
+      <ul>
+        <li>Using memory after it was freed</li>
+        <li>Changing a value from two tasks at once</li>
+        <li>Forgetting that a value can be missing. There is no null</li>
+        <li>Reading a variable that has no value yet</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Stops the program, and says where</h3>
+      <ul>
+        <li>Reading or writing past the end</li>
+        <li>A number that doesn't fit its type</li>
+        <li>Dividing by zero</li>
+        <li>Calling functions too deep</li>
+      </ul>
+      <p>In release builds too.</p>
+    </div>
+  </div>
+  <p class="more"><a href="/docs/guide/memory-safety.html">How it works, and what it doesn't cover</a></p>
+</section>
+
 <section class="why">
   <h2>What you get</h2>
   <dl>
-    <div><dt>Memory safety without a collector</dt><dd>Safe code can't use freed memory, read out of bounds or have a data race. There are no lifetimes to write.</dd></div>
-    <div><dt>Mistakes stop the program</dt><dd>Integer overflow, a bad index and division by zero are caught in release builds too. There is no null.</dd></div>
     <div><dt>Dependencies you can hold back</dt><dd>A package can do only what your <code>eider.toml</code> grants it, so a parser can't open a socket behind your back.</dd></div>
     <div><dt>Concurrency without <code>async</code></dt><dd><code>spawn</code> starts a lightweight task, and tasks share data only through types made for it.</dd></div>
     <div><dt>Errors made to be fixed</dt><dd>The compiler reports every independent error at once, often with an edit your editor or coding agent can apply.</dd></div>

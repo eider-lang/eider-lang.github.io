@@ -67,8 +67,15 @@ h1 { font-size: clamp(2.9rem, 7vw, 5rem); font-weight: 650; line-height: .98; le
 .kw { color: #5eead4; } .ty { color: #ffc861; } .st { color: #b8e986; } .nu { color: #ffb3a0; } .co { color: #8fa0b0; font-style: italic; }
 .bad { color: #ff9d8a; font-weight: 600; } .good { color: #5eead4; }
 
+.safe { padding-block: 104px 0; }
+.safe > p { max-width: 40em; font-size: 1.15rem; margin: 0; } .safe > .more { font-size: 1.0625rem; margin-top: 28px; }
+.when { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 32px 56px; margin-top: 40px; }
+.when > div { border-top: 3px solid var(--sea); padding-top: 16px; } .when > div + div { border-color: var(--bill); }
+.when h3 { font: 600 1.5rem/1.2 Outfit, system-ui, sans-serif; margin: 0 0 12px; }
+.when ul { list-style: none; margin: 0; padding: 0; } .when li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.when p { margin: 12px 0 0; color: var(--soft); }
 .why { padding-block: 104px 96px; }
-.why dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 36px 56px; margin: 40px 0 0; }
+.why dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 56px; margin: 40px 0 0; }
 dt { font-size: 1.28rem; font-weight: 600; line-height: 1.25; margin-bottom: 6px; } dt code { font-size: .9em; }
 dd { margin: 0; color: var(--soft); max-width: 34em; }
 
@@ -90,7 +97,7 @@ footer p { margin: 0; flex: 1 1 300px; } footer nav { display: flex; gap: 8px 22
 @media (max-width: 860px) {
   .tabs { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-bottom: 330px; } .duck { right: 6vw; width: 210px; bottom: 58px; }
-  .why { padding-block: 72px; } .start, .libs { padding-bottom: 72px; } .deep { padding-bottom: 80px; }
+  .safe { padding-top: 72px; } .why { padding-block: 72px; } .start, .libs { padding-bottom: 72px; } .deep { padding-bottom: 80px; }
   .panels pre { font-size: .8rem; padding: 18px; }
 }
 @media (max-width: 480px) { .libs th, .libs td { display: block; width: auto; } .libs td { border: 0; padding-top: 0; } .libs th { padding-bottom: 2px; } .top nav { gap: 4px 18px; } }
