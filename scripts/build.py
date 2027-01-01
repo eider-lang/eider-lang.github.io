@@ -9,7 +9,7 @@ eider-doc's, made from the checkout by the installed toolchain; the playground i
 import html, os, re, shutil, subprocess, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 out = os.path.join(root, '_site')
-KW = 'fn let mut for in if else match return uses import pub type trait impl test assert while loop break continue true false inout'.split()
+KW = 'fn let mut for in if else match return uses import internal private type trait impl test assert while loop break continue true false inout'.split()
 
 def color(src):
     def one(m):
