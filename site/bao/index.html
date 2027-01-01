@@ -37,7 +37,7 @@
     <p>Run your TypeScript as it is, and ship it as one executable. bao also installs packages, checks types, runs tests and serves. You
       decide what your programs can access.</p>
     <p class="actions"><a class="button" href="#install">Install bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">See the source</a></p>
-    <p class="alpha"><strong>bao is alpha, for Linux, macOS and Windows.</strong> It runs small programs and services. Packages with native addons don't load yet, and it isn't ready for real work.</p>
+    <p class="alpha"><strong>bao is alpha, for Linux, macOS and Windows.</strong> It runs small programs and services. It isn't ready for real work.</p>
   </div>
   <svg class="bun" viewBox="0 0 400 400" aria-hidden="true">
       <g class="steam" fill="none" stroke-linecap="round" stroke-width="9"><path d="M140 96c-16-20 16-34 0-58"/><path d="M200 78c-18-22 18-38 0-66"/><path d="M260 96c-16-20 16-34 0-58"/></g>
@@ -103,7 +103,7 @@ test(<span class="st">'adds the prices'</span>, () =&gt; {
       <div class="panels"><pre tabindex="0"><code>bao add hono
 bao build --compile api.ts
 ./api</code></pre></div>
-      <p>Express, Fastify, Koa, Socket.IO and axios give the same results as on Node.</p></div>
+      <p>Express, Fastify, Koa, Socket.IO and axios give the same results as on Node. So do packages with native code, such as sharp, better-sqlite3 and bcrypt.</p></div>
   </div>
 </section>
 
@@ -188,7 +188,7 @@ bao hello.ts</code></pre>
   <ul>
     <li><b>Intel Macs and Alpine.</b> There is no bao for them.</li>
     <li><b>All of Windows.</b> <code>fork</code>, <code>cluster</code> and named pipes don't work there yet.</li>
-    <li><b>Load native addons.</b> Packages with <code>.node</code> files don't work.</li>
+    <li><b>Every native package.</b> Those that use Node-API load, and most do. Those tied to V8 or libuv don't.</li>
     <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
     <li><b>All of Node.</b> Most <code>node:</code> modules work, with gaps that are written down.</li>
   </ul>
