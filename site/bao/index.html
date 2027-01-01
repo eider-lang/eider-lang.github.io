@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bao: run TypeScript, and say what it may reach</title>
-<meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux and macOS.">
+<meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux, macOS and Windows.">
 <meta property="og:title" content="bao: run TypeScript, and say what it may reach">
-<meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux and macOS.">
+<meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux, macOS and Windows.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1620" media="(prefers-color-scheme: dark)">
@@ -37,7 +37,7 @@
     <p>bao is a JavaScript and TypeScript runtime written in Eider. It also installs npm packages, runs tests, bundles and serves, and
       all of it is one file.</p>
     <p class="actions"><a class="button" href="#install">Install bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">See the source</a></p>
-    <p class="alpha"><strong>bao is alpha, for Linux and macOS.</strong> It runs small programs and services. Don't use it for real work yet.</p>
+    <p class="alpha"><strong>bao is alpha, for Linux, macOS and Windows.</strong> It runs small programs and services. Don't use it for real work yet.</p>
   </div>
   <svg class="bun" viewBox="0 0 400 400" aria-hidden="true">
       <g class="steam" fill="none" stroke-linecap="round" stroke-width="9"><path d="M140 96c-16-20 16-34 0-58"/><path d="M200 78c-18-22 18-38 0-66"/><path d="M260 96c-16-20 16-34 0-58"/></g>
@@ -70,7 +70,7 @@
   permission: 'FileSystemRead'
   resource: '/home/ada/.ssh/id_ed25519'</code></pre></div>
     <dl>
-      <div><dt>The Linux kernel holds the line too</dt><dd>Where the kernel has Landlock, it enforces the rules for files, programs and TCP ports. A bug in the engine is then no way around them. On macOS, bao alone enforces them.</dd></div>
+      <div><dt>The Linux kernel holds the line too</dt><dd>Where the kernel has Landlock, it enforces the rules for files, programs and TCP ports. A bug in the engine is then no way around them. On macOS and Windows, bao alone enforces them.</dd></div>
       <div><dt>Down to one host</dt><dd>Allow <code>api.example.com:443</code> and nothing else. bao itself tells hosts apart; the kernel only sees the port.</dd></div>
       <div><dt>Or no start at all</dt><dd>With <code>"kernel": "require"</code> the program doesn't start on a system that can't enforce the rules.</dd></div>
     </dl>
@@ -118,7 +118,7 @@ bao build --compile api.ts
     <tr><th scope="row">Enforced by</th><td>bao; on Linux the kernel too</td><td>Node</td><td>–</td><td>Deno</td></tr>
     <tr><th scope="row">TypeScript</th><td>Yes, with JSX</td><td>Without enums or JSX</td><td>Yes, with JSX</td><td>Yes, with JSX</td></tr>
     <tr><th scope="row">Built in</th><td>Packages, tests, bundler</td><td>Tests; npm comes with it</td><td>Packages, tests, bundler</td><td>Packages, tests, bundler (experimental)</td></tr>
-    <tr><th scope="row">Systems</th><td>Linux with glibc, macOS</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
+    <tr><th scope="row">Systems</th><td>Linux with glibc, macOS, Windows (new)</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td><td>Linux, macOS, Windows</td></tr>
     <tr><th scope="row">Ready for production</th><td>No, alpha</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
     </tbody>
   </table>
@@ -128,16 +128,17 @@ bao build --compile api.ts
 
 <section class="start" id="install">
   <h2>Install bao</h2>
-  <p>For Macs with Apple silicon and macOS 15 or newer, and for Linux on x86-64 or ARM with glibc 2.34 or newer: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9, and later ones.</p>
+  <p>For Macs with Apple silicon and macOS 15 or newer, and for Linux on x86-64 or ARM with glibc 2.34 or newer: Debian 12, Ubuntu 22.04, Fedora 35, RHEL 9, and later ones. New: Windows on x86-64, from Windows 10 version 1903 or Server 2022 on.</p>
   <div class="systems" role="tablist" aria-label="Ways to install">
       <button role="tab" id="tab-mise" aria-controls="get-mise" aria-selected="true">mise</button>
       <button role="tab" id="tab-script" aria-controls="get-script" aria-selected="false" tabindex="-1">Script</button>
+      <button role="tab" id="tab-windows" aria-controls="get-windows" aria-selected="false" tabindex="-1">Windows</button>
   </div>
   <div class="gets">
     <div role="tabpanel" id="get-mise" aria-labelledby="tab-mise">
       <div class="needs">
         <h3>With mise</h3>
-        <p><a href="https://mise.jdx.dev/getting-started.html">mise</a> installs bao and keeps it up to date.</p>
+        <p><a href="https://mise.jdx.dev/getting-started.html">mise</a> installs bao on macOS and Linux, and keeps it up to date.</p>
         <p>You may need to use <code>--minimum-release-age 0s</code> because mise has a 24-hour delay on the latest versions.</p>
       </div>
       <div class="shell">
@@ -152,7 +153,7 @@ bao hello.ts</code></pre>
     <div role="tabpanel" id="get-script" aria-labelledby="tab-script">
       <div class="needs">
         <h3>With the install script</h3>
-        <p>It checks the checksum of what it downloads and puts <code>bao</code> into <code>~/.bao/bin</code>. Run it again for a newer version.</p>
+        <p>For macOS and Linux. It checks the checksum of what it downloads and puts <code>bao</code> into <code>~/.bao/bin</code>. Run it again for a newer version.</p>
         <p>Or download <a href="https://github.com/eider-lang/eider-bao/releases/latest">an archive</a> and put its one file where you like.</p>
       </div>
       <div class="shell">
@@ -164,13 +165,29 @@ bao hello.ts</code></pre>
 bao hello.ts</code></pre>
       </div>
     </div>
+    <div role="tabpanel" id="get-windows" aria-labelledby="tab-windows">
+      <div class="needs">
+        <h3>On Windows</h3>
+        <p>Run this in PowerShell. It checks the checksum of what it downloads, puts <code>bao.exe</code> into <code>%USERPROFILE%\.bao\bin</code> and says how to add that to your <code>PATH</code>.</p>
+        <p>Or download <a href="https://github.com/eider-lang/eider-bao/releases/latest">an archive</a> and put its one file where you like.</p>
+      </div>
+      <div class="shell">
+        <h4>Install</h4>
+        <button class="copy" type="button" data-copy="install-windows" aria-label="Copy the Windows install command">Copy</button>
+        <pre id="install-windows" tabindex="0"><code>irm https://raw.githubusercontent.com/eider-lang/eider-bao/main/install.ps1 | iex</code></pre>
+        <h4>Run a first program</h4>
+        <pre tabindex="0"><code>Set-Content hello.ts 'console.log("Hello")'
+bao hello.ts</code></pre>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="limits">
   <h2>What it can't do yet</h2>
   <ul>
-    <li><b>Windows, Intel Macs and Alpine.</b> There is no bao for them.</li>
+    <li><b>Intel Macs and Alpine.</b> There is no bao for them.</li>
+    <li><b>All of Windows.</b> <code>fork</code>, <code>cluster</code> and named pipes don't work there yet.</li>
     <li><b>Check types.</b> They are removed, not checked. Use <code>tsc</code> for that.</li>
     <li><b>Load native addons.</b> Packages with <code>.node</code> files don't work.</li>
     <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
