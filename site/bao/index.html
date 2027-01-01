@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bao: run TypeScript, and say what it may reach</title>
+<title>bao: TypeScript and native code as one</title>
 <meta name="description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux, macOS and Windows.">
-<meta property="og:title" content="bao: run TypeScript, and say what it may reach">
+<meta property="og:title" content="bao: TypeScript and native code as one">
 <meta property="og:description" content="A JavaScript and TypeScript runtime written in Eider, with a package installer, tests, a bundler and a server in one file. Alpha, for Linux, macOS and Windows.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
@@ -33,11 +33,11 @@
 <main id="main">
 <section class="hero app">
   <div class="words">
-    <h1>Run TypeScript. Say what it may reach.</h1>
-    <p>bao is a JavaScript and TypeScript runtime written in Eider. It also installs npm packages, runs tests, bundles and serves, and
-      all of it is one file.</p>
+    <h1>TypeScript and native code as one</h1>
+    <p>Run your TypeScript as it is, and ship it as one executable. bao also installs packages, checks types, runs tests and serves. You
+      decide what your programs can access.</p>
     <p class="actions"><a class="button" href="#install">Install bao</a><a class="button quiet" href="https://github.com/eider-lang/eider-bao">See the source</a></p>
-    <p class="alpha"><strong>bao is alpha, for Linux, macOS and Windows.</strong> It runs small programs and services. Don't use it for real work yet.</p>
+    <p class="alpha"><strong>bao is alpha, for Linux, macOS and Windows.</strong> It runs small programs and services. Packages with native addons don't load yet, and it isn't ready for real work.</p>
   </div>
   <svg class="bun" viewBox="0 0 400 400" aria-hidden="true">
       <g class="steam" fill="none" stroke-linecap="round" stroke-width="9"><path d="M140 96c-16-20 16-34 0-58"/><path d="M200 78c-18-22 18-38 0-66"/><path d="M260 96c-16-20 16-34 0-58"/></g>
@@ -55,7 +55,7 @@
 
 <section class="deep" id="permissions">
   <h2>A package can't read your keys</h2>
-  <p class="lead">Write down what a project needs. Everything else is refused, for your code and for every package it loads.</p>
+  <p class="lead">Write down what a project needs, or let <code>bao permissions --write main.ts</code> run it and write the list for you. Everything else is refused, for your code and for every package it loads.</p>
   <div class="pair">
     <div class="panels"><pre tabindex="0"><code><span class="cmd">package.json</span>{
   <span class="st">"bao"</span>: {
@@ -91,7 +91,7 @@
     },
   },
 })</code></pre></div></div>
-    <div><h3>Test</h3><p><code>test</code> and <code>expect</code> work as in Jest, with snapshots, mocks and coverage.</p>
+    <div><h3>Test</h3><p><code>test</code> and <code>expect</code> work as in Jest, with snapshots, mocks and coverage. <code>bao check</code> finds mistakes in types.</p>
       <div class="panels"><pre tabindex="0"><code><span class="cmd">cart.test.ts</span><span class="kw">import</span> { total } <span class="kw">from</span> <span class="st">'./cart'</span>
 
 test(<span class="st">'adds the prices'</span>, () =&gt; {
@@ -188,7 +188,6 @@ bao hello.ts</code></pre>
   <ul>
     <li><b>Intel Macs and Alpine.</b> There is no bao for them.</li>
     <li><b>All of Windows.</b> <code>fork</code>, <code>cluster</code> and named pipes don't work there yet.</li>
-    <li><b>Check types.</b> They are removed, not checked. Use <code>tsc</code> for that.</li>
     <li><b>Load native addons.</b> Packages with <code>.node</code> files don't work.</li>
     <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
     <li><b>All of Node.</b> Most <code>node:</code> modules work, with gaps that are written down.</li>
