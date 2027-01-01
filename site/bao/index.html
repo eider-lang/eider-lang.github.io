@@ -53,6 +53,28 @@
     </svg>
 </section>
 
+<section class="deep" id="native">
+  <h2>Call native code like any other function</h2>
+  <p class="lead">Write the part that has to be fast in Eider, C or Rust, and call it from TypeScript, without writing a package around it.</p>
+  <div class="pair">
+    <div class="panels"><pre tabindex="0"><code><span class="cmd">adder.ei</span><span class="kw">export fn</span> add(a: <span class="ty">i32</span>, b: <span class="ty">i32</span>) -&gt; <span class="ty">i32</span> { a + b }
+
+<span class="cmd">main.ts</span><span class="kw">import</span> { dlopen } <span class="kw">from</span> <span class="st">'node:ffi'</span>
+
+<span class="kw">const</span> { functions } = dlopen(<span class="st">'./libadder.so'</span>, {
+  eider_add: { return: <span class="st">'int32'</span>, arguments: [<span class="st">'int32'</span>, <span class="st">'int32'</span>] },
+})
+console.log(functions.eider_add(<span class="nu">2</span>, <span class="nu">3</span>))</code></pre>
+<pre class="out" tabindex="0"><code><span class="cmd">$ eider build --lib adder.ei &amp;&amp; bao main.ts</span>5</code></pre></div>
+    <dl>
+      <div><dt>Any shared library</dt><dd>The libraries on your system work too, and those you build in C or Rust. The interface is that of <code>node:ffi</code> in Node 26.</dd></div>
+      <div><dt>Both ways</dt><dd>Native code can call your TypeScript functions. An error they throw arrives where you made the call.</dd></div>
+      <div><dt>Only if you allow it</dt><dd>With permissions on, a program can't load native code unless you say so.</dd></div>
+    </dl>
+  </div>
+  <p class="note">On Windows, the library is called <code>libadder.dll</code>. As in C, a wrong signature can crash the program. <a href="https://github.com/eider-lang/eider-bao/blob/main/docs/reference.md">How to call native code</a></p>
+</section>
+
 <section class="deep" id="permissions">
   <h2>A package can't read your keys</h2>
   <p class="lead">Write down what a project needs, or let <code>bao permissions --write main.ts</code> run it and write the list for you. Everything else is refused, for your code and for every package it loads.</p>
@@ -187,7 +209,7 @@ bao hello.ts</code></pre>
   <h2>What it can't do yet</h2>
   <ul>
     <li><b>Intel Macs and Alpine.</b> There is no bao for them.</li>
-    <li><b>All of Windows.</b> <code>fork</code>, <code>cluster</code> and named pipes don't work there yet.</li>
+    <li><b>All of Windows.</b> Named pipes don't work there yet, nor does <code>Bao.serve</code> in a cluster.</li>
     <li><b>Every native package.</b> Those that use Node-API load, and most do. Those tied to V8 or libuv don't.</li>
     <li><b>Bundle CSS.</b> <code>bao build</code> handles scripts only.</li>
     <li><b>All of Node.</b> Most <code>node:</code> modules work, with gaps that are written down.</li>
