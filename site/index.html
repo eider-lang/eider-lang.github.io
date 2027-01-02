@@ -123,7 +123,7 @@
           <li><b>mise</b> <span><a href="https://mise.jdx.dev/getting-started.html">installed and active in your shell</a></span></li>
           <li><b>Linux</b> <span>clang 17 or newer, git and curl</span></li>
           <li><b>macOS</b> <span>Apple's command line tools: <code>xcode-select --install</code></span></li>
-          <li><b>Windows</b> <span>LLVM-MinGW and Git: <code>winget install MartinStorsjo.LLVM-MinGW.UCRT Git.Git</code></span></li>
+          <li><b>Windows</b> <span>Git: <code>winget install Git.Git</code>. Then <code>eider toolchain clang</code> gets the compiler</span></li>
         </ul>
         <p>You may need to use <code>--minimum-release-age 0s</code> because mise has a 24-hour delay on the latest versions.</p>
       </div>
@@ -187,10 +187,10 @@ eider run</code></pre>
         <h3>Windows requirements</h3>
         <ul>
           <li><b>System</b> <span>Windows 10 or newer, x86-64</span></li>
-          <li><b>Compiler</b> <span>LLVM-MinGW</span></li>
+          <li><b>Compiler</b> <span>nothing to install: Eider gets its own</span></li>
           <li><b>Tools</b> <span>Git</span></li>
         </ul>
-        <p>Something missing? The installer offers to get it with winget. <code>-Deps</code> does it without asking, and <code>-ModifyPath</code> keeps <code>eider</code> on your PATH.</p>
+        <p>No Git yet? The installer offers to get it with winget. <code>-Deps</code> does it without asking, and <code>-ModifyPath</code> keeps <code>eider</code> on your PATH.</p>
       </div>
       <div class="shell">
         <h4>Install, in PowerShell</h4>
